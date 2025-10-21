@@ -1,6 +1,6 @@
 ﻿using Newtonsoft.Json;
 using RestSharp;
-using RestSharp.Deserializers;
+using RestSharp.Serializers;
 
 namespace SalesforceSharp.Serialization
 {
@@ -36,7 +36,7 @@ namespace SalesforceSharp.Serialization
         /// <typeparam name="T"></typeparam>
         /// <param name="response">The response.</param>
         /// <returns></returns>
-        public T Deserialize<T>(IRestResponse response)
+        public T Deserialize<T>(RestResponse response)
         {
             return JsonConvert.DeserializeObject<dynamic>(response.Content);
         }

@@ -1,16 +1,12 @@
 ﻿using Newtonsoft.Json;
+using RestSharp;
 using RestSharp.Serializers;
 
 namespace SalesforceSharp.Serialization
 {
-    internal class GenericJsonSerializer : ISerializer
+    internal class GenericJsonSerializer(SalesforceContractResolver salesForceContractResolver) : ISerializer
     {
-        private SalesforceContractResolver salesForceContractResolver;
-
-        public GenericJsonSerializer(SalesforceContractResolver salesForceContractResolver)
-        {
-            this.salesForceContractResolver = salesForceContractResolver;
-        }
+        private readonly SalesforceContractResolver salesForceContractResolver = salesForceContractResolver;
 
         public string Serialize(object obj)
         {
@@ -21,5 +17,6 @@ namespace SalesforceSharp.Serialization
         public string Namespace { get; set; }
         public string DateFormat { get; set; }
         public string ContentType { get; set; }
+        ContentType ISerializer.ContentType { get => throw new System.NotImplementedException(); set => throw new System.NotImplementedException(); }
     }
 }

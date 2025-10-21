@@ -24,11 +24,11 @@ namespace SalesforceSharp.Security
     public class UsernamePasswordAuthenticationFlow : IAuthenticationFlow
     {
         #region Fields
-        private IRestClient m_restClient;
-        private string m_clientId;
-        private string m_clientSecret;
-        private string m_username;
-        private string m_password;
+        private readonly IRestClient m_restClient;
+        private readonly string m_clientId;
+        private readonly string m_clientSecret;
+        private readonly string m_username;
+        private readonly string m_password;
         #endregion
 
         #region Constructors
@@ -110,10 +110,12 @@ namespace SalesforceSharp.Security
             {
                 ServicePointManager.SecurityProtocol |= SecurityProtocolType.Tls12;
             }
-            Uri uri = new Uri(TokenRequestEndpointUrl);
-            m_restClient.BaseUrl = uri;
+            Uri uri = new(TokenRequestEndpointUrl);
+            var client = new RestClient(uri);
+            //m_restClient.BaseUrl = uri;
 
-            var request = new RestRequest (Method.POST) {
+            var request = new RestRequest() 
+            {
                 RequestFormat = DataFormat.Json
             };
             request.AddParameter("grant_type", "password");
@@ -122,7 +124,7 @@ namespace SalesforceSharp.Security
             request.AddParameter("username", m_username);
             request.AddParameter("password", m_password);
 
-            var response = m_restClient.Post(request);
+            var response = client.ExecutePost(request);
             var isAuthenticated = response.StatusCode == HttpStatusCode.OK;
 
             var deserializer = new GenericJsonDeserializer (new SalesforceContractResolver (false));
